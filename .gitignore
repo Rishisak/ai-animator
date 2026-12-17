@@ -1,0 +1,18 @@
+# Secrets & isolated V2 environments
+.env
+.venv*/
+__pycache__/
+*.pyc
+node_modules/
+
+# Large local models & generated media
+kokoro_models/
+voice-samples/
+created videos/**/*.mp4
+created videos/**/*.wav
+created videos/**/*.png
+created videos/**/video_frames/
+created videos/**/frames/
+created videos/**/renders/
+created videos/**/audio/
+created videos/**/voice/
