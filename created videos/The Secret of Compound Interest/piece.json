@@ -1,0 +1,10 @@
+{
+  "name": "compound-interest",
+  "title": "The Secret of Compound Interest",
+  "formats": ["9:16"],
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120 },
+  "storyFormat": "morph-chain",
+  "style": "cut-paper",
+  "voice": { "file": "voice/voice.wav", "music": -12, "gain": 0 },
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Secret of Compound Interest</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100vw; max-height: 100vh; width: auto; height: auto; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  THE SECRET OF COMPOUND INTEREST — 9:16, voice-led (~39.15s) @ 120 BPM, 24fps.
+//  Cut-paper look; morph-chain chronology + 1 hard cut on the payoff.
+//  Orange (#ec7a4f) is reserved strictly for the Spark hero (5 -> 10 rays).
+// =====================================================================
+const FORMATS = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] };
+const FORMAT = new URLSearchParams(location.search).get('format') || '9:16';
+const FPS = 24, [W, H] = FORMATS[FORMAT];
+{ const cv = document.getElementById('c'); cv.width = W; cv.height = H; }
+const BPM = 120, GRID0 = 0;
+const BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const onBeat = (t) => +(GRID0 + Math.round((t - GRID0) / E8) * E8).toFixed(4);
+
+// Voice helpers (VOICE is injected by tools/build.mjs from voice.json)
+const VL = (id) => (typeof VOICE !== 'undefined' && VOICE.lines.find((l) => l.id === id)) || { t0: 0, t1: 4, words: [] };
+const VW = (id, word, n = 0) => {
+  const L = VL(id), norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const hits = (L.words || []).filter((w) => norm(w.w) === norm(word));
+  return (hits[n] || hits[0] || { t0: L.t0 }).t0;
+};
+
+const DURATION = typeof VOICE !== 'undefined' ? VOICE.duration : 39.148;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { '9:16': { top: 240, bottom: 420, right: 140 }, '4:5': { top: 80, bottom: 160, right: 60 }, '1:1': { top: 60, bottom: 110, right: 60 }, '16:9': { top: 60, bottom: 110, right: 60 } }[FORMAT];
+const HAND = '"Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Comic Neue", cursive';
+const CX = (W - SAFE.right) / 2;
+
+// Era boundaries snapped to 8th grid around VOICE lines
+const M1 = onBeat(VL('open').t1 + 0.3);    // ~8.0s
+const M2 = onBeat(VL('yr9').t1 + 0.3);     // ~13.5s
+const M3 = onBeat(VL('yr18').t1 + 0.3);    // ~18.25s
+const M4 = onBeat(VL('yr27').t1 + 0.3);    // ~22.5s
+const C5 = onBeat(VL('trap').t1 + 1.45);   // ~28.0s -> HARD CUT on payoff after >= 1.4s silence!
+const M6 = onBeat(VL('yr36').t1 + 0.35);   // ~33.25s
+
+const ERA_LIST = [
+  [0,  M1, () => sceneStudy(false)],
+  [M1, M2, () => sceneGarden()],
+  [M2, M3, () => sceneWorkshop()],
+  [M3, M4, () => sceneHill()],
+  [M4, C5, () => sceneTrap()],
+  [C5, M6, () => sceneVault()],
+  [M6, LOOP_T, () => sceneStudy(true)],
+];
+
+const SHOTS = [
+  ['study',    0, 0,  M1,     '1494 · Year 0: Rule of 72 & one $1,000 coin'],
+  ['yr9',      1, M1, M2,     'Year 9: $1,999 (first double, 2x)'],
+  ['yr18',     2, M2, M3,     'Year 18: $3,996 (interest earns interest, 4x)'],
+  ['yr27',     3, M3, M4,     'Year 27: $7,988 (the curve bends upward, 8x)'],
+  ['trap',     4, M4, C5,     'The Trap: quiet hold before the magic shows'],
+  ['yr36',     5, C5, M6,     'Year 36: $15,968 (half arrives in the last 9 years)'],
+  ['end',      6, M6, LOOP_T, 'Start early: back to the desk, changed'],
+];
+
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, gridOffset: GRID0, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, aspect: FORMAT,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [C5],
+  morphs: [M1, M2, M3, M4, M6],
+  cues: {
+    wake:   onBeat(VW('open', 'shortcut')),
+    sprout: onBeat(VW('yr9', 'doubles')),
+    mint:   onBeat(VW('yr18', 'earning')),
+    climb:  onBeat(VW('yr27', 'upward')),
+    quiet:  onBeat(VL('trap').t1 + 0.1),
+    payoff: C5,
+    note:   onBeat(VL('end').t0 + 0.2),
+  },
+  anchor: { t0: M3 + 0.5, t1: M4 - 0.5, x: 470, y: 840, tolerance: 45 },
+  acts: [
+    { name: '1 Seed',     role: 'build',   t0: 0,  t1: M2 },
+    { name: '2 Compound', role: 'journey', t0: M2, t1: M3 },
+    { name: '3 Bend',     role: 'peak',    t0: M3, t1: M4 },
+    { name: '4 Wait',     role: 'silence', t0: M4, t1: C5 },
+    { name: '5 Payoff',   role: 'gift',    t0: C5, t1: M6 },
+    { name: '6 Return',   role: 'goodbye', t0: M6, t1: LOOP_T },
+  ],
+  narration: typeof VOICE !== 'undefined' ? VOICE.lines : [],
+  board: [
+    { t: 5.2,  title: 'Year 0 · $1,000',     sound: 'soft pad + pen scratch',     next: 'coin -> sprout' },
+    { t: 10.8, title: 'Year 9 · $1,999 (2x)', sound: 'warm plucks + chime',       next: 'coin stack -> brass gear' },
+    { t: 15.8, title: 'Year 18 · $3,996 (4x)', sound: '8th groove + gear clicks', next: 'spark carries over' },
+    { t: 20.6, title: 'Year 27 · $7,988 (8x)', sound: 'peak 16ths + riser',       next: 'avalanche -> flat line' },
+    { t: 26.8, title: 'The Trap · silence',   sound: 'ticks then <= -40 dB',      next: 'HARD CUT on payoff' },
+    { t: 30.2, title: 'Year 36 · $15,968',    sound: 'loudest stab + sub',        next: 'vault -> opening desk' },
+    { t: 36.8, title: 'Start Early',          sound: 'opening pad + decay',       next: 'loops' },
+  ],
+};
+window.TIMELINE = TIMELINE;

@@ -1,0 +1,13 @@
+{
+  "name": "ai-animator-vertical-stories",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vertical 9:16 paper cut-out story video generator driven by Antigravity, Playwright, FFmpeg, Gemini TTS / Kokoro-ONNX, and faster-whisper.",
+  "scripts": {
+    "render": "node scripts/render_video.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

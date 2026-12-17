@@ -1,0 +1,118 @@
+[
+  {
+    "id": 1,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "Leo invested for ten years. Toby invested for twenty.",
+    "action": "Split screen: \"10 YEARS\" vs \"20 YEARS\" slam in; both pose",
+    "background": "Split teal study & warm coral backdrop with subtle paper stripes",
+    "sfx": "whoosh + double slam"
+  },
+  {
+    "id": 2,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "So why does Leo end up with more than double?",
+    "action": "Shocked Toby; giant \"?\"; record scratch",
+    "background": "Navy study wall with dotted paper texture and spotlight",
+    "sfx": "record scratch + pop"
+  },
+  {
+    "id": 3,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "At twenty-two, Leo gets his first salary. He invests five thousand rupees a month.",
+    "action": "Phone buzzes \"Salary credited\"; Leo drops a coin into a jar; a sapling sprouts",
+    "background": "Bright mint apartment study, desk, window, clock",
+    "sfx": "notification chime + coin clink"
+  },
+  {
+    "id": 4,
+    "speaker": "Toby",
+    "voice": "Fenrir",
+    "style": "cocky, excited, teasing",
+    "line": "New phone first. I'll start later!",
+    "action": "Toby unboxes phone, selfie flash, smug grin",
+    "background": "Warm mustard-cream room with patterned shelves",
+    "sfx": "camera shutter + box pop"
+  },
+  {
+    "id": 5,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "At thirty-two, Leo stops. He never adds another rupee.",
+    "action": "Leo dusts off hands; jar sealed; \"Invested: ₹6 lakh\"",
+    "background": "Soft sky-blue study with bookshelf and growing potted tree",
+    "sfx": "jar lid thunk + coin settle"
+  },
+  {
+    "id": 6,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "That same year, Toby finally starts. Same five thousand, every month, for twenty years.",
+    "action": "Toby runs on a treadmill of calendar pages, feeding coins",
+    "background": "Warm cream workshop with flying calendar pages",
+    "sfx": "whoosh + rapid coin clinks"
+  },
+  {
+    "id": 7,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "Now they're both fifty-two.",
+    "action": "Grey-haired versions walk in; drum roll; 0.3 s pause",
+    "background": "Deep stage curtain navy with spotlight cones",
+    "sfx": "snare drum roll",
+    "pause_after": 0.3
+  },
+  {
+    "id": 8,
+    "speaker": "Toby",
+    "voice": "Fenrir",
+    "style": "cocky, excited, teasing",
+    "line": "Twelve lakh in, fifty lakh out. Beat that!",
+    "action": "Toby's tree grows; counter ₹12L to ₹50L; he jumps",
+    "background": "Warm peach-cream garden stage with ledger grid",
+    "sfx": "rising coin chimes + jump boing",
+    "disclaimer": true
+  },
+  {
+    "id": 9,
+    "speaker": "Leo",
+    "voice": "Achird",
+    "style": "calm, friendly, confident",
+    "line": "Six lakh in... one point two seven crore.",
+    "action": "Leo's tree bursts past the frame; camera tilts up; counter to ₹1.27 Cr; Toby's jaw drops",
+    "background": "Sunburst gold & mint sky as tree towers upward",
+    "sfx": "0.3s beat then warm chord bloom + shimmer chimes",
+    "pause_before_reveal": 0.3,
+    "disclaimer": true
+  },
+  {
+    "id": 10,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "Leo didn't invest more. He invested earlier.",
+    "action": "Timeline: Leo's extra 10 years glow; \"EARLIER > MORE\"",
+    "background": "Clean cream ledger paper with teal & orange timeline bars",
+    "sfx": "pop + chime",
+    "disclaimer": true
+  },
+  {
+    "id": 11,
+    "speaker": "Narrator",
+    "voice": "Puck",
+    "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+    "line": "Your ten years are running right now.",
+    "action": "Leo points at camera; clock ticking; match cut back to scene 1",
+    "background": "Split teal & coral studio matching Scene 1 for clean loop",
+    "sfx": "clock ticks + soft whoosh",
+    "disclaimer": true
+  }
+]

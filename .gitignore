@@ -1,0 +1,27 @@
+# Secrets & local environments
+.env
+.venv*/
+__pycache__/
+*.pyc
+node_modules/
+
+# Large local models & raw binaries (downloaded via scripts/setup_models.py)
+kokoro_models/
+
+# Nested external repos (optional tools on local disk)
+TTS/
+animate/
+
+# Generated audition clips (regenerate via scripts/gen_voice_auditions.py)
+voice-samples/
+
+# Generated heavy media inside created videos (keep lightweight scripts/code/qa_sheet.jpg)
+created videos/**/*.mp4
+created videos/**/*.wav
+created videos/**/*.png
+created videos/**/video_frames/
+created videos/**/frames/
+created videos/**/renders/
+created videos/**/audio/
+created videos/**/voice/
+created videos/**/review/

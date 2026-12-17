@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leo vs Toby: 10 years beats 20</title>
+<style>
+  @font-face {
+    font-family: "MontserratExtraBold";
+    src: url("../../../fonts/Montserrat-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+  html, body { margin: 0; background: #14100d; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="rig.js"></script>
+<script src="scenes.js"></script>
+<script>
+window.READY = (async () => {
+  const res = await fetch("../voice_meta.json");
+  window.VIDEO_META = await res.json();
+  await document.fonts.ready;
+  // Force font load before frame 0
+  await document.fonts.load('800 84px "MontserratExtraBold"');
+  window.renderFrameIndex = (f) => window.renderVideoFrame(f, window.VIDEO_META);
+  return window.VIDEO_META;
+})();
+</script>
+</body>
+</html>
