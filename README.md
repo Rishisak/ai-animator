@@ -10,8 +10,8 @@ Generate animated 9:16 vertical explainer stories (`1080×1920`, `30 fps`, H.264
 ## One-Time Setup
 1. **Clone & install dependencies:**
    ```bash
-   git clone <YOUR_REPO_URL>
-   cd "AI animator"
+   git clone https://github.com/Rishisak/ai-animator.git
+   cd ai-animator
    python -m venv .venv-tts
    # Windows PowerShell: .\.venv-tts\Scripts\Activate.ps1
    # macOS/Linux:        source .venv-tts/bin/activate
