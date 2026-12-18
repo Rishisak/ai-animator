@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/platform_config.schema.json",
+  "title": "Platform Config Schema v2.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "platform",
+    "resolution",
+    "aspect_ratio",
+    "fps",
+    "video_codec",
+    "crf",
+    "audio_codec",
+    "sample_rate",
+    "duration_sec",
+    "safe_zones",
+    "caption",
+    "cover",
+    "export"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "platform": { "type": "string", "enum": ["instagram", "youtube"] },
+    "resolution": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer", "const": 1080 }, { "type": "integer", "const": 1920 }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "aspect_ratio": { "type": "string", "const": "9:16" },
+    "fps": { "type": "integer", "minimum": 30 },
+    "video_codec": { "type": "string", "const": "libx264" },
+    "crf": { "type": "integer", "minimum": 0, "maximum": 24 },
+    "audio_codec": { "type": "string", "const": "aac" },
+    "sample_rate": { "type": "integer", "const": 48000 },
+    "duration_sec": {
+      "type": "object",
+      "required": ["min", "max", "recommended"],
+      "properties": {
+        "min": { "type": "number", "minimum": 5 },
+        "max": { "type": "number", "maximum": 180 },
+        "recommended": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+      }
+    },
+    "safe_zones": {
+      "type": "object",
+      "required": ["x_min", "x_max", "y_min", "y_max"],
+      "properties": {
+        "x_min": { "type": "integer" },
+        "x_max": { "type": "integer" },
+        "y_min": { "type": "integer" },
+        "y_max": { "type": "integer" }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "required": ["font", "size_px", "outline_px", "y"],
+      "properties": {
+        "font": { "type": "string" },
+        "size_px": { "type": "integer", "minimum": 80 },
+        "outline_px": { "type": "integer", "minimum": 8 },
+        "y": { "type": "integer", "minimum": 1200, "maximum": 1450 }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "required": ["width", "height", "frame_strategy", "format"]
+    },
+    "export": {
+      "type": "object",
+      "required": ["subdir", "filename", "requires_human_approval"],
+      "properties": {
+        "subdir": { "type": "string" },
+        "filename": { "type": "string" },
+        "requires_human_approval": { "type": "boolean" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

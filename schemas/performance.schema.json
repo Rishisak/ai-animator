@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/performance.schema.json",
+  "title": "Analytics Performance Schema v2.0.0",
+  "type": "object",
+  "required": ["schema_version", "video_title", "entries"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "video_title": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "video_id",
+          "published_at",
+          "views",
+          "avg_view_duration_sec",
+          "avg_percentage_viewed",
+          "engagement",
+          "retention_timeline"
+        ],
+        "properties": {
+          "platform": { "type": "string", "enum": ["instagram", "youtube"] },
+          "video_id": { "type": "string" },
+          "published_at": { "type": "string" },
+          "views": { "type": "integer", "minimum": 0 },
+          "reach_or_impressions": { "type": ["integer", "null"], "minimum": 0 },
+          "viewed_vs_swiped_pct": {
+            "type": ["object", "null"],
+            "properties": {
+              "viewed": { "type": "number", "minimum": 0, "maximum": 100 },
+              "swiped_away": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "avg_view_duration_sec": { "type": "number", "minimum": 0 },
+          "avg_percentage_viewed": { "type": "number", "minimum": 0, "maximum": 200 },
+          "engagement": {
+            "type": "object",
+            "required": ["likes", "comments", "shares"],
+            "properties": {
+              "likes": { "type": "integer", "minimum": 0 },
+              "comments": { "type": "integer", "minimum": 0 },
+              "shares": { "type": "integer", "minimum": 0 },
+              "follows_or_subscribers": { "type": ["integer", "null"], "minimum": 0 }
+            }
+          },
+          "retention_timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["t_sec", "retention_pct"],
+              "properties": {
+                "t_sec": { "type": "number", "minimum": 0 },
+                "retention_pct": { "type": "number", "minimum": 0, "maximum": 200 }
+              }
+            }
+          },
+          "analysis": {
+            "type": "object",
+            "properties": {
+              "drop_off_points": { "type": "array", "items": { "type": "object" } },
+              "summary": { "type": "string" },
+              "lessons_for_next_script": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

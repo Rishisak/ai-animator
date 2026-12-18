@@ -1,0 +1,424 @@
+{
+  "schema_version": "2.0.0",
+  "seed": 42,
+  "scenes": [
+    {
+      "scene_id": "01",
+      "layers": {
+        "background": {
+          "palette": "#171f3b",
+          "accent": "rgba(255,255,255,0.065)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "toby",
+            "x": 330,
+            "y": 1035,
+            "scale": 0.92,
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          },
+          {
+            "who": "leo",
+            "x": 740,
+            "y": 1035,
+            "scale": 0.9,
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "steady_push",
+        "shake_amp": 0.0,
+        "pan_px": [
+          16,
+          11
+        ]
+      },
+      "visual_focus": "Both Leo and Toby on stage with 24-HOUR RULE and SAVE 50,000 tags plus spinning clock",
+      "transition_in": {
+        "type": "none",
+        "frames": 0
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "toby"
+        }
+      ]
+    },
+    {
+      "scene_id": "02",
+      "layers": {
+        "background": {
+          "palette": "#f4ebd7",
+          "accent": "rgba(224,180,95,0.16)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "toby",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.92,
+            "pose": "hold_phone",
+            "expr": "smug",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "steady_push",
+        "shake_amp": 0.0,
+        "pan_px": [
+          16,
+          11
+        ]
+      },
+      "visual_focus": "Toby holds phone beside 50% OFF flash sale cart and countdown tag",
+      "transition_in": {
+        "type": "paper_swipe",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "toby"
+        }
+      ]
+    },
+    {
+      "scene_id": "03",
+      "layers": {
+        "background": {
+          "palette": "#e2f2e8",
+          "accent": "rgba(57,116,63,0.12)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "leo",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.9,
+            "pose": "point",
+            "expr": "happy",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "dramatic_punch",
+        "shake_amp": 0.0,
+        "pan_px": [
+          18,
+          12
+        ]
+      },
+      "visual_focus": "Leo calmly points toward WAIT 24H clock dial",
+      "transition_in": {
+        "type": "paper_tear",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "leo"
+        }
+      ]
+    },
+    {
+      "scene_id": "04",
+      "layers": {
+        "background": {
+          "palette": "#fbefcf",
+          "accent": "rgba(236,146,59,0.14)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "toby",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.92,
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "steady_push",
+        "shake_amp": 0.0,
+        "pan_px": [
+          16,
+          11
+        ]
+      },
+      "visual_focus": "Toby sweats nervously beside giant bouncing question mark",
+      "transition_in": {
+        "type": "paper_swipe",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "toby"
+        }
+      ]
+    },
+    {
+      "scene_id": "05",
+      "layers": {
+        "background": {
+          "palette": "#2b2029",
+          "accent": "rgba(232,74,67,0.16)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "leo",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.9,
+            "pose": "stand",
+            "expr": "happy",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "steady_push",
+        "shake_amp": 0.0,
+        "pan_px": [
+          16,
+          11
+        ]
+      },
+      "visual_focus": "Day 7 counter ticks up as three old shopping cart cards pop in",
+      "transition_in": {
+        "type": "paper_swipe",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "leo"
+        }
+      ]
+    },
+    {
+      "scene_id": "06",
+      "layers": {
+        "background": {
+          "palette": "#d7f0eb",
+          "accent": "rgba(29,113,106,0.12)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "toby",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.92,
+            "pose": "facepalm",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "dramatic_punch",
+        "shake_amp": 2.5,
+        "pan_px": [
+          18,
+          12
+        ]
+      },
+      "visual_focus": "Toby facepalms as red SKIPPED stamps slam across all three carts",
+      "transition_in": {
+        "type": "paper_tear",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "toby"
+        }
+      ]
+    },
+    {
+      "scene_id": "07",
+      "layers": {
+        "background": {
+          "palette": "#171f3b",
+          "accent": "rgba(255,255,255,0.065)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "leo",
+            "x": 520,
+            "y": 1035,
+            "scale": 0.9,
+            "pose": "sip_chai",
+            "expr": "proud",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "gentle_drift",
+        "shake_amp": 0.0,
+        "pan_px": [
+          14,
+          9
+        ]
+      },
+      "visual_focus": "Leo sips chai calmly beside rising coin stacks and 50,000 saved counter",
+      "transition_in": {
+        "type": "paper_swipe",
+        "frames": 8
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "leo"
+        }
+      ]
+    },
+    {
+      "scene_id": "08",
+      "layers": {
+        "background": {
+          "palette": "#f4ebd7",
+          "accent": "rgba(224,180,95,0.16)",
+          "parallax_speed": 90
+        },
+        "characters": [
+          {
+            "who": "toby",
+            "x": 330,
+            "y": 1035,
+            "scale": 0.92,
+            "pose": "stand",
+            "expr": "proud",
+            "age": 22
+          },
+          {
+            "who": "leo",
+            "x": 740,
+            "y": 1035,
+            "scale": 0.9,
+            "pose": "point",
+            "expr": "proud",
+            "age": 22
+          }
+        ],
+        "foreground": {
+          "particles": 16,
+          "props": []
+        }
+      },
+      "camera": {
+        "preset": "steady_push",
+        "shake_amp": 0.0,
+        "pan_px": [
+          16,
+          11
+        ]
+      },
+      "visual_focus": "Checklist ticks WAIT 24H green while Leo points and Toby jumps celebrating",
+      "transition_in": {
+        "type": "match_cut",
+        "frames": 10
+      },
+      "motion_events": [
+        {
+          "at_norm": 0.15,
+          "kind": "entrance",
+          "target": "props_and_tag"
+        },
+        {
+          "at_norm": 0.55,
+          "kind": "beat",
+          "target": "toby"
+        }
+      ]
+    }
+  ]
+}

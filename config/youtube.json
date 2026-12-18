@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0.0",
+  "platform": "youtube",
+  "display_name": "YouTube Shorts",
+  "resolution": [1080, 1920],
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "video_codec": "libx264",
+  "preset": "medium",
+  "crf": 16,
+  "pix_fmt": "yuv420p",
+  "audio_codec": "aac",
+  "audio_bitrate": "192k",
+  "sample_rate": 48000,
+  "duration_sec": {
+    "min": 15.0,
+    "max": 58.0,
+    "recommended": [25.0, 52.0]
+  },
+  "safe_zones": {
+    "x_min": 80,
+    "x_max": 950,
+    "y_min": 220,
+    "y_max": 1440,
+    "right_ui_margin": 130,
+    "bottom_ui_margin": 480
+  },
+  "caption": {
+    "font": "MontserratExtraBold",
+    "size_px": 84,
+    "outline_px": 8,
+    "active_color": "#f6cf55",
+    "inactive_color": "#ffffff",
+    "words_per_chunk": 3,
+    "y": 1300
+  },
+  "cover": {
+    "width": 1080,
+    "height": 1920,
+    "frame_strategy": "hook_frame",
+    "format": "png"
+  },
+  "export": {
+    "subdir": "exports/youtube",
+    "filename": "final.mp4",
+    "cover_filename": "cover.png",
+    "metadata_filename": "metadata.json",
+    "checklist_filename": "checklist.md",
+    "max_title_chars": 100,
+    "include_shorts_tag": true,
+    "requires_human_approval": true
+  }
+}

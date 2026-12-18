@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "project": "The 24-Hour Purchase Rule",
+  "platform": "youtube",
+  "overall_status": "PASS",
+  "blocking_failures": [],
+  "warnings": [],
+  "qa_sheet_path": "qa_sheet.jpg",
+  "modules": {
+    "technical": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "resolution",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "name": "fps",
+          "ok": true,
+          "detail": "30"
+        },
+        {
+          "name": "video_codec",
+          "ok": true,
+          "detail": "h264"
+        },
+        {
+          "name": "audio_codec_and_sr",
+          "ok": true,
+          "detail": "aac @ 48000 Hz"
+        },
+        {
+          "name": "duration_bounds",
+          "ok": true,
+          "detail": "25.9s (bounds 15.0-58.0s)"
+        },
+        {
+          "name": "silent_gaps_over_0.5s",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    "audio": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "loudness_lufs",
+          "ok": true,
+          "detail": "-14.3 LUFS"
+        },
+        {
+          "name": "true_peak_dbfs",
+          "ok": true,
+          "detail": "-1.4 dBFS"
+        },
+        {
+          "name": "non_mixed_tts",
+          "ok": true,
+          "detail": "engine=kokoro"
+        },
+        {
+          "name": "voice_above_music_db",
+          "ok": true,
+          "detail": "41.8 dB (median)"
+        }
+      ]
+    },
+    "visual": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "low_motion_seconds",
+          "ok": true,
+          "detail": "2 -> [0, 21]"
+        },
+        {
+          "name": "no_blank_frames",
+          "ok": true,
+          "detail": "blank_samples=[]"
+        },
+        {
+          "name": "contact_sheet_written",
+          "ok": true,
+          "detail": "qa_sheet.jpg"
+        }
+      ]
+    },
+    "content": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "scenes_schema",
+          "ok": true,
+          "detail": "v2.0.0 valid"
+        },
+        {
+          "name": "content_score",
+          "ok": true,
+          "detail": "97.8/100 (min 70.0)"
+        }
+      ]
+    },
+    "platform": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "instagram_video_exists",
+          "ok": true,
+          "detail": "final.mp4"
+        },
+        {
+          "name": "instagram_cover_dims",
+          "ok": true,
+          "detail": "[1080, 1920] (expected [1080, 1920])"
+        },
+        {
+          "name": "instagram_safe_zones_and_rig_scale",
+          "ok": true,
+          "detail": "violations=[]"
+        },
+        {
+          "name": "youtube_video_exists",
+          "ok": true,
+          "detail": "final.mp4"
+        },
+        {
+          "name": "youtube_cover_dims",
+          "ok": true,
+          "detail": "[1080, 1920] (expected [1080, 1920])"
+        },
+        {
+          "name": "youtube_safe_zones_and_rig_scale",
+          "ok": true,
+          "detail": "violations=[]"
+        }
+      ]
+    }
+  }
+}

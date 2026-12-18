@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0.0",
+  "project_defaults": {
+    "audience": "Young-adult global and Indian-relatable learners",
+    "language": "en",
+    "niches": ["personal_finance", "tech_safety", "smart_habits", "explainer"],
+    "platforms": ["instagram", "youtube"],
+    "duration_sec": {
+      "min": 20.0,
+      "max": 58.0,
+      "recommended": [25.0, 55.0]
+    },
+    "speaking_rate_wps": [2.4, 3.1],
+    "pause_before_reveal_sec": 0.3,
+    "end_padding_sec": 0.15
+  },
+  "tts": {
+    "primary_engine": "gemini",
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_voices": {
+      "Narrator": { "voice": "Puck", "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast" },
+      "Leo": { "voice": "Achird", "style": "calm, friendly, confident" },
+      "Toby": { "voice": "Fenrir", "style": "cocky, excited, teasing" }
+    },
+    "fallback_engine": "kokoro",
+    "kokoro_voices": {
+      "Narrator": { "voice": "af_bella", "lang": "en-us", "speed": 0.90 },
+      "Leo": { "voice": "bm_daniel", "lang": "en-gb", "speed": 0.95 },
+      "Toby": { "voice": "am_puck", "lang": "en-us", "speed": 1.00 }
+    },
+    "never_mix_engines": true
+  },
+  "content_scoring_weights": {
+    "hook": 0.20,
+    "story_structure": 0.20,
+    "pacing": 0.20,
+    "visual_storytelling": 0.15,
+    "audio": 0.10,
+    "ending": 0.10,
+    "originality": 0.05
+  },
+  "quality_thresholds": {
+    "min_content_score": 70.0,
+    "max_low_motion_ratio": 0.10,
+    "max_silence_gap_sec": 0.5,
+    "min_voice_above_music_db": 18.0,
+    "lufs_range": [-15.0, -13.0],
+    "max_true_peak_dbtp": -1.0
+  },
+  "publishing": {
+    "requires_human_approval": true,
+    "auto_publish": false
+  },
+  "efficiency": {
+    "cache_tts": true,
+    "cache_whisper": true,
+    "cache_scene_frames": true,
+    "render_workers": 4
+  }
+}

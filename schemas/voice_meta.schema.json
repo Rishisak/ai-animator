@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/voice_meta.schema.json",
+  "title": "Voice Meta Timeline Contract v2.0.0",
+  "type": "object",
+  "required": ["schema_version", "fps", "width", "height", "duration", "total_frames", "tts_engine", "engine_consistency_verified", "scenes"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "fps": { "type": "integer", "const": 30 },
+    "width": { "type": "integer", "const": 1080 },
+    "height": { "type": "integer", "const": 1920 },
+    "duration": { "type": "number", "exclusiveMinimum": 0 },
+    "total_frames": { "type": "integer", "minimum": 1 },
+    "tts_engine": { "type": "string", "enum": ["gemini", "kokoro"] },
+    "engine_consistency_verified": { "type": "boolean", "const": true },
+    "audio_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "speaker", "line", "t0", "t1", "dur", "pause_before", "voice_dur", "pause_after", "f0", "f1", "nframes", "words", "amp"],
+        "properties": {
+          "id": { "type": "string" },
+          "speaker": { "type": "string" },
+          "line": { "type": "string" },
+          "t0": { "type": "number", "minimum": 0 },
+          "t1": { "type": "number", "minimum": 0 },
+          "dur": { "type": "number", "exclusiveMinimum": 0 },
+          "pause_before": { "type": "number", "minimum": 0 },
+          "voice_dur": { "type": "number", "exclusiveMinimum": 0 },
+          "pause_after": { "type": "number", "minimum": 0 },
+          "f0": { "type": "integer", "minimum": 0 },
+          "f1": { "type": "integer", "minimum": 1 },
+          "nframes": { "type": "integer", "minimum": 1 },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["w", "t0", "t1", "gt0", "gt1"],
+              "properties": {
+                "w": { "type": "string" },
+                "t0": { "type": "number", "minimum": 0 },
+                "t1": { "type": "number", "minimum": 0 },
+                "gt0": { "type": "number", "minimum": 0 },
+                "gt1": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "amp": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

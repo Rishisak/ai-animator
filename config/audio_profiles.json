@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "sample_rate": 48000,
+  "voice_chain": "highpass=f=90,acompressor=ratio=3:threshold=-18dB:attack=5:release=60,equalizer=f=3000:t=q:w=1:g=3,loudnorm=I=-15:TP=-2.0:LRA=7",
+  "sidechain_ducking": "[0:a]volume=0.55[m];[m][1:a]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=250:makeup=1[out]",
+  "sfx_relative_weight": 0.5,
+  "master_chain": "loudnorm=I=-14:TP=-1.5:LRA=7",
+  "whisper": {
+    "model": "small.en",
+    "compute_type": "int8",
+    "decode_via_ffmpeg_16k": true
+  },
+  "mood_profiles": {
+    "tense_minor": {
+      "bar_sec": 2.0,
+      "pulse_hz": 2.0,
+      "chords_hz": [[146.83, 174.61, 220.0], [116.54, 174.61, 233.08], [196.0, 233.08, 293.66], [110.0, 164.81, 220.0]]
+    },
+    "upbeat_warm": {
+      "bar_sec": 2.0,
+      "pulse_hz": 2.0,
+      "chords_hz": [[174.61, 220.0, 261.63], [130.81, 196.0, 261.63], [146.83, 174.61, 220.0], [196.0, 246.94, 293.66]]
+    },
+    "tech_pulse": {
+      "bar_sec": 1.6,
+      "pulse_hz": 2.5,
+      "chords_hz": [[130.81, 196.0, 246.94], [146.83, 220.0, 261.63], [116.54, 174.61, 233.08], [130.81, 196.0, 261.63]]
+    },
+    "dramatic_reveal": {
+      "bar_sec": 2.0,
+      "pulse_hz": 1.5,
+      "chords_hz": [[110.0, 164.81, 220.0], [146.83, 174.61, 220.0], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
+    }
+  }
+}

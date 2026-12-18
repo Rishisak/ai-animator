@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.0.0",
+  "topic": "The 24-hour impulse purchase rule",
+  "genre": "personal_finance",
+  "audience": "Young-adult global and Indian-relatable learners",
+  "language": "en",
+  "content_objective": "Show how sleeping on non-essential purchases eliminates impulse buys without feeling deprived",
+  "emotional_journey": [
+    "curiosity",
+    "fomo",
+    "calm",
+    "surprise",
+    "resolve"
+  ],
+  "originality": {
+    "angle": "Toby almost blows 50,000 rupees on flash sales while Leo waits 24 hours",
+    "prior_titles_checked": [
+      "The 24-Hour Purchase Rule"
+    ],
+    "overlap_risk": "low"
+  },
+  "trend_dependency": "evergreen",
+  "platform_targets": [
+    "instagram",
+    "youtube"
+  ],
+  "key_facts": [
+    "Most flash-sale urgency fades overnight",
+    "Skipped impulse purchases stay invested"
+  ],
+  "historical_lessons_applied": []
+}

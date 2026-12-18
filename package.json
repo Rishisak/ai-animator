@@ -1,0 +1,13 @@
+{
+  "name": "ai-animator-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Animator 2.0 — Modular 9-stage vertical Reels & Shorts story production engine.",
+  "scripts": {
+    "render": "node scripts/render_video.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

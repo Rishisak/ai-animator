@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.0.0",
+  "aesthetic": "cut-paper",
+  "characters": {
+    "leo": {
+      "rig": "templates/rig.js",
+      "role": "calm_mentor",
+      "default_scale": 0.90,
+      "min_height_ratio": 0.35
+    },
+    "toby": {
+      "rig": "templates/rig.js",
+      "role": "impulsive_foil",
+      "default_scale": 0.92,
+      "min_height_ratio": 0.35
+    }
+  },
+  "camera_presets": {
+    "steady_push": { "zoom_from": 1.01, "zoom_to": 1.09, "pan_x": 16, "pan_y": 11 },
+    "dramatic_punch": { "zoom_from": 1.02, "zoom_to": 1.12, "pan_x": 18, "pan_y": 12 },
+    "gentle_drift": { "zoom_from": 1.00, "zoom_to": 1.06, "pan_x": 14, "pan_y": 9 }
+  },
+  "transitions": {
+    "paper_swipe": { "frames": 8 },
+    "paper_tear": { "frames": 8 },
+    "whip_pan": { "frames": 6 },
+    "match_cut": { "frames": 10 },
+    "none": { "frames": 0 }
+  },
+  "lip_sync": {
+    "closed_max": 0.032,
+    "half_max": 0.085
+  }
+}

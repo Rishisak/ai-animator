@@ -1,0 +1,356 @@
+{
+  "schema_version": "2.0.0",
+  "title": "The 24-Hour Purchase Rule",
+  "mood": "upbeat_warm",
+  "no_disclaimer": true,
+  "scenes": [
+    {
+      "id": "01",
+      "purpose": "hook",
+      "speaker": "Narrator",
+      "voice": "Puck",
+      "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+      "line": "Why did waiting twenty four hours save Toby fifty thousand rupees?",
+      "action": "Both Leo and Toby on stage with 24-HOUR RULE and SAVE 50,000 tags plus spinning clock",
+      "background": "Warm studio paper backdrop",
+      "sfx": "pop + chime",
+      "emotion": "shocked",
+      "retention_purpose": "Open curiosity gap with concrete rupees saved",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "toby",
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          },
+          {
+            "who": "leo",
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "02",
+      "purpose": "setup",
+      "speaker": "Toby",
+      "voice": "Fenrir",
+      "style": "cocky, excited, teasing",
+      "line": "Fifty percent off sneakers! Only ten minutes left!",
+      "action": "Toby holds phone beside 50% OFF flash sale cart and countdown tag",
+      "background": "Warm studio paper backdrop",
+      "sfx": "tick + pop",
+      "emotion": "smug",
+      "retention_purpose": "Establish urgent FOMO relatable conflict",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "toby",
+            "pose": "hold_phone",
+            "expr": "smug",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "03",
+      "purpose": "conflict",
+      "speaker": "Leo",
+      "voice": "Achird",
+      "style": "calm, friendly, confident",
+      "line": "Put it in your cart, and sleep on it tonight.",
+      "action": "Leo calmly points toward WAIT 24H clock dial",
+      "background": "Warm studio paper backdrop",
+      "sfx": "chime",
+      "emotion": "happy",
+      "retention_purpose": "Introduce simple counter-rule",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "leo",
+            "pose": "point",
+            "expr": "happy",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "04",
+      "purpose": "escalation",
+      "speaker": "Toby",
+      "voice": "Fenrir",
+      "style": "cocky, excited, teasing",
+      "line": "Wait... what if the deal vanishes tomorrow morning?",
+      "action": "Toby sweats nervously beside giant bouncing question mark",
+      "background": "Warm studio paper backdrop",
+      "sfx": "pop + slam",
+      "emotion": "shocked",
+      "retention_purpose": "Voice viewer skepticism",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "toby",
+            "pose": "stand",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "05",
+      "purpose": "escalation",
+      "speaker": "Narrator",
+      "voice": "Puck",
+      "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+      "line": "Seven days later, Toby opens three old shopping carts.",
+      "action": "Day 7 counter ticks up as three old shopping cart cards pop in",
+      "background": "Warm studio paper backdrop",
+      "sfx": "tick + whoosh",
+      "emotion": "neutral",
+      "retention_purpose": "Set up 0.3s beat before twist",
+      "pause_before": 0.0,
+      "pause_after": 0.3,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "leo",
+            "pose": "stand",
+            "expr": "happy",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.3,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "06",
+      "purpose": "twist",
+      "speaker": "Narrator",
+      "voice": "Puck",
+      "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+      "line": "He did not want a single item anymore.",
+      "action": "Toby facepalms as red SKIPPED stamps slam across all three carts",
+      "background": "Warm studio paper backdrop",
+      "sfx": "slam + pop",
+      "emotion": "shocked",
+      "retention_purpose": "Deliver emotional realization twist",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "toby",
+            "pose": "facepalm",
+            "expr": "shocked",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "07",
+      "purpose": "resolution",
+      "speaker": "Narrator",
+      "voice": "Puck",
+      "style": "energetic Indian English storyteller, crisp diction, punchy, slightly fast",
+      "line": "That skipped impulse stayed right inside his savings.",
+      "action": "Leo sips chai calmly beside rising coin stacks and 50,000 saved counter",
+      "background": "Warm studio paper backdrop",
+      "sfx": "coin + chime",
+      "emotion": "proud",
+      "retention_purpose": "Visualize financial payoff",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "leo",
+            "pose": "sip_chai",
+            "expr": "proud",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    },
+    {
+      "id": "08",
+      "purpose": "cta",
+      "speaker": "Leo",
+      "voice": "Achird",
+      "style": "calm, friendly, confident",
+      "line": "Wait twenty four hours before buying. Your future self wins.",
+      "action": "Checklist ticks WAIT 24H green while Leo points and Toby jumps celebrating",
+      "background": "Warm studio paper backdrop",
+      "sfx": "chord + pop",
+      "emotion": "proud",
+      "retention_purpose": "Actionable takeaway and upbeat loop finish",
+      "pause_before": 0.0,
+      "pause_after": 0.0,
+      "no_disclaimer": true,
+      "camera": {
+        "type": "push_in",
+        "zoom_from": 1.01,
+        "zoom_to": 1.09
+      },
+      "animation": {
+        "characters": [
+          {
+            "who": "toby",
+            "pose": "stand",
+            "expr": "proud",
+            "age": 22
+          },
+          {
+            "who": "leo",
+            "pose": "point",
+            "expr": "proud",
+            "age": 22
+          }
+        ],
+        "props": []
+      },
+      "caption_config": {
+        "words_per_chunk": 3,
+        "highlight_color": "#f6cf55",
+        "offset_y": null
+      },
+      "timing": {
+        "pause_before": 0.0,
+        "pause_after": 0.0,
+        "target_wps": 2.7
+      }
+    }
+  ]
+}

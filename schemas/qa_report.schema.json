@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/qa_report.schema.json",
+  "title": "QA Report Schema v2.0.0",
+  "type": "object",
+  "required": ["schema_version", "project", "overall_status", "blocking_failures", "warnings", "modules"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "project": { "type": "string" },
+    "overall_status": { "type": "string", "enum": ["PASS", "FAIL"] },
+    "blocking_failures": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "qa_sheet_path": { "type": ["string", "null"] },
+    "modules": {
+      "type": "object",
+      "required": ["technical", "audio", "visual", "content", "platform"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "checks"],
+        "properties": {
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "SKIPPED"] },
+          "checks": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

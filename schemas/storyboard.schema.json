@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/storyboard.schema.json",
+  "title": "Storyboard Contract v2.0.0",
+  "type": "object",
+  "required": ["schema_version", "seed", "scenes"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "seed": { "type": "integer" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "layers", "camera", "visual_focus", "transition_in", "motion_events"],
+        "properties": {
+          "scene_id": { "type": "string", "minLength": 1 },
+          "layers": {
+            "type": "object",
+            "required": ["background", "characters", "foreground"],
+            "properties": {
+              "background": { "type": "object" },
+              "characters": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["who", "x", "y", "scale", "pose", "expr"],
+                  "properties": {
+                    "who": { "type": "string" },
+                    "x": { "type": "number" },
+                    "y": { "type": "number" },
+                    "scale": { "type": "number", "minimum": 0.2, "maximum": 2.0 },
+                    "pose": { "type": "string" },
+                    "expr": { "type": "string" },
+                    "age": { "type": "integer" }
+                  }
+                }
+              },
+              "foreground": { "type": "object" }
+            }
+          },
+          "camera": {
+            "type": "object",
+            "required": ["preset", "pan_px"],
+            "properties": {
+              "preset": { "type": "string" },
+              "shake_amp": { "type": "number", "minimum": 0 },
+              "pan_px": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "number" }
+              }
+            }
+          },
+          "visual_focus": { "type": "string", "minLength": 1 },
+          "transition_in": {
+            "type": "object",
+            "required": ["type", "frames"],
+            "properties": {
+              "type": { "type": "string", "enum": ["paper_swipe", "paper_tear", "whip_pan", "match_cut", "none"] },
+              "frames": { "type": "integer", "minimum": 0, "maximum": 20 }
+            }
+          },
+          "motion_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["at_norm", "kind", "target"],
+              "properties": {
+                "at_norm": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                "kind": { "type": "string" },
+                "target": { "type": "string" }
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

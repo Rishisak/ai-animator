@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/research.schema.json",
+  "title": "Research Contract v2.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "topic",
+    "genre",
+    "audience",
+    "language",
+    "content_objective",
+    "emotional_journey",
+    "originality",
+    "trend_dependency",
+    "platform_targets"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "topic": { "type": "string", "minLength": 3 },
+    "genre": { "type": "string", "enum": ["personal_finance", "tech_safety", "smart_habits", "explainer"] },
+    "audience": { "type": "string", "minLength": 3 },
+    "language": { "type": "string", "minLength": 2 },
+    "content_objective": { "type": "string", "minLength": 5 },
+    "emotional_journey": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "originality": {
+      "type": "object",
+      "required": ["angle", "prior_titles_checked", "overlap_risk"],
+      "properties": {
+        "angle": { "type": "string", "minLength": 3 },
+        "prior_titles_checked": { "type": "array", "items": { "type": "string" } },
+        "overlap_risk": { "type": "string", "enum": ["low", "medium", "high"] }
+      }
+    },
+    "trend_dependency": { "type": "string", "enum": ["evergreen", "seasonal", "timely"] },
+    "platform_targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["instagram", "youtube"] }
+    },
+    "key_facts": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

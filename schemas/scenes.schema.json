@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animator.local/schemas/scenes.schema.json",
+  "title": "Scenes Contract v2.0.0",
+  "type": "object",
+  "required": ["schema_version", "title", "mood", "scenes"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^2\\.\\d+\\.\\d+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "mood": { "type": "string", "enum": ["tense_minor", "upbeat_warm", "tech_pulse", "dramatic_reveal"] },
+    "no_disclaimer": { "type": "boolean" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "purpose",
+          "speaker",
+          "voice",
+          "style",
+          "line",
+          "action",
+          "background",
+          "sfx",
+          "emotion",
+          "camera",
+          "animation",
+          "retention_purpose",
+          "caption_config",
+          "timing"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "enum": ["hook", "setup", "conflict", "escalation", "twist", "resolution", "cta"] },
+          "speaker": { "type": "string", "minLength": 1 },
+          "voice": { "type": "string", "minLength": 1 },
+          "style": { "type": "string", "minLength": 1 },
+          "line": { "type": "string", "minLength": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "background": { "type": "string", "minLength": 1 },
+          "sfx": { "type": "string" },
+          "emotion": { "type": "string", "enum": ["neutral", "happy", "smug", "shocked", "sad", "proud"] },
+          "camera": {
+            "type": "object",
+            "required": ["type", "zoom_from", "zoom_to"],
+            "properties": {
+              "type": { "type": "string", "enum": ["push_in", "pull_out", "pan", "punch_in"] },
+              "zoom_from": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+              "zoom_to": { "type": "number", "minimum": 0.5, "maximum": 2.0 }
+            }
+          },
+          "animation": {
+            "type": "object",
+            "required": ["characters", "props"],
+            "properties": {
+              "characters": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["who", "pose", "expr"],
+                  "properties": {
+                    "who": { "type": "string" },
+                    "pose": { "type": "string" },
+                    "expr": { "type": "string" },
+                    "age": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              },
+              "props": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "retention_purpose": { "type": "string", "minLength": 1 },
+          "caption_config": {
+            "type": "object",
+            "required": ["words_per_chunk", "highlight_color"],
+            "properties": {
+              "words_per_chunk": { "type": "integer", "minimum": 1, "maximum": 4 },
+              "highlight_color": { "type": "string" },
+              "offset_y": { "type": ["number", "null"] }
+            }
+          },
+          "timing": {
+            "type": "object",
+            "required": ["pause_before", "pause_after"],
+            "properties": {
+              "pause_before": { "type": "number", "minimum": 0.0 },
+              "pause_after": { "type": "number", "minimum": 0.0 },
+              "target_wps": { "type": "number", "minimum": 1.0, "maximum": 5.0 },
+              "min_sec": { "type": "number", "minimum": 0.1 },
+              "max_sec": { "type": "number", "minimum": 0.5 }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
